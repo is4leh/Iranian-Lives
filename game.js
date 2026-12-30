@@ -4,9 +4,9 @@ const N=[[[0,1,2,13],'آیدین اوختای','آیلین سولماز'],[[5,19
 N[2][1]='کیان مازیار';N[3][1]='میران مراد';
 const R=s=>{let t=s.r=(s.r+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
 const pick=(s,a)=>a[R(s)*a.length|0];
-function birth(seed){const s={v:1,seed,r:seed,age:0,h:80,j:65,k:5,rel:60,cash:0,debt:0,inc:0,focus:'سلامتی',log:[],used:{},f:{},q:[],pending:null,dead:false};
+function birth(seed,pi){const s={v:1,seed,r:seed,age:0,h:80,j:65,k:5,rel:60,cash:0,debt:0,inc:0,focus:'سلامتی',log:[],used:{},f:{},q:[],pending:null,dead:false};
 let n=R(s)*P.reduce((a,p)=>a+ +p[1],0),i=0;while((n-=P[i][1])>0)i++;
-s.pi=i;s.prov=P[i][0];s.city=s.home=pick(s,P[i].slice(2));s.sex=R(s)<.5?0:1;
+if(pi!=null)i=pi;s.pi=i;s.prov=P[i][0];s.city=s.home=pick(s,P[i].slice(2));s.sex=R(s)<.5?0:1;
 const g=N.find(x=>x[0].includes(i));s.name=pick(s,(g&&R(s)<.5?g[1+s.sex]:['علی رضا امیر پارسا سینا حسین','زهرا سارا مریم نرگس یاسمن فاطمه'][s.sex]).split(' '));
 s.born=1355+(R(s)*50|0);s.wealth=R(s)*3|0;s.family=pick(s,['خانواده‌ای کوچک','خانواده‌ای پرجمعیت','خانه‌ای همراه پدربزرگ و مادربزرگ']);s.h+=R(s)*20-8|0;
 log(s,`${s.name} در ${s.city} در ${s.family} با وضع مالی ${['تنگ','متوسط','خوب'][s.wealth]} به دنیا آمد.`);return s}
@@ -35,7 +35,7 @@ if(s.inc){const net=s.inc*(s.f.house?.3:.2)-(s.f.kid?20:0);if(net>0){const p=Mat
 if(s.age>45)fx(s,[-(s.age>70?2:1)]);
 fx(s,{سلامتی:[1],آموزش:[0,0,1],خانواده:[0,1],شغل:[0,-1,1,0,s.inc?15:0],پس‌انداز:[0,0,0,0,s.inc?20:0],'روابط اجتماعی':[0,0,0,1],'رشد فردی':[0,1]}[s.focus]||[]);
 s.q=s.q.filter(([a,t,e])=>a>s.age||(fx(s,e),log(s,t,1),false));
-if(s.age>=105||s.h<=0||R(s)<.00012*Math.exp(.083*s.age)*(1.7-s.h/100)){s.dead=true;log(s,`${s.name} زندگی‌اش را به پایان رساند.`,1);return}
+if(s.end?s.age>=s.end[0]:s.age>=105||s.h<=0||R(s)<.00012*Math.exp(.083*s.age)*(1.7-s.h/100)){s.dead=true;log(s,`${s.name} ${s.end?s.end[1]:'زندگی‌اش را به پایان رساند'}.`,1);return}
 const d=D.find(d=>!s.used[d[0]]&&s.age>=d[1]&&s.age<=d[2]&&(!d[3]||d[3](s)));
 if(d){s.used[d[0]]=s.age;s.pending=d[0];return}
 const all=[];EV.forEach((e,i)=>e[4].split('|').forEach((t,n)=>{const id=i+'.'+n,bad=e[3][1]<0;if(s.age<e[0]||s.age>e[1]||s.age-(s.used[id]??-99)<12||(bad&&mild&&R(s)<.8))return;for(let w=e[2]===s.focus?3:1;w--;)all.push([id,t,e[3]])}));
