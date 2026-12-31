@@ -9,6 +9,6 @@ for(let i=0;i<1000;i++){const s=G.full(G.code(String(i*9973).padStart(7,'0')));a
 require('../choices.js');
 test('question bank: 100, full lives finish, choices diverge',()=>{a.equal(G.Q.length,100);const run=c=>G.full(G.code(c));const names=new Set();for(let i=0;i<1000;i++){const s=run(String(i*7919).padStart(7,'0'));a(s.dead&&!s.pending);a(s.log.every(e=>e.a<=s.age));for(const k of['h','j','k','rel'])a(s[k]>=0&&s[k]<=100);s.log.forEach(e=>names.add(e.t))}console.log('distinct lines',names.size)});
 require('../narrative.js');
-test('templates, intros, relationships, old saves',()=>{a.equal(new Set(G.LIB.map(e=>e.id)).size,G.LIB.length);a(G.LIB.length>=117);a.equal(new Set(G.INTROS).size,40);
+test('templates, intros, relationships, old saves',()=>{a.equal(new Set(G.LIB.map(e=>e.id)).size,G.LIB.length);a(G.LIB.length>=163);a.equal(new Set(G.INTROS).size,40);
 for(let i=0;i<500;i++){const s=G.full(G.code(String(i*7321).padStart(7,'0')));for(const e of s.log){a(!/[{}]|undefined/.test(e.t),e.t);for(const k of e.who||[])a(s.people[k].met<=e.a)}a.deepEqual(JSON.parse(JSON.stringify(s)).people,s.people)}
 const old=G.birth(5);G.full(old);a(old.dead)});

@@ -4,7 +4,7 @@
 <script src="game.js"></script><script src="story.js"></script><script src="choices.js"></script><script src="narrative.js"></script><script>
 const $=q=>document.querySelector(q),n=x=>Math.round(x).toLocaleString('fa-IR'),y=x=>x.toLocaleString('fa-IR',{useGrouping:false}),esc=x=>String(x).replace(/[<>&"]/g,c=>`&#${c.charCodeAt()};`);
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{alert('ذخیره ممکن نشد')}};
-let lives=get('rv-lives')||[],s=null,timer,speed=1,auto=false,mild=get('rv-mild'),old=false;
+let lives=get('rv-lives')||[],s=null,timer,speed=.5,auto=false,mild=get('rv-mild'),old=false;
 const theme=t=>document.documentElement.dataset.theme=t;theme(get('rv-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 const save=()=>s&&set('rv-lives',lives=[s,...lives.filter(l=>l.id!==s.id)]);
 const stop=()=>{clearInterval(timer);timer=0};
@@ -34,13 +34,24 @@ const dead=lives.filter(l=>l.dead),count=a=>Object.entries(a.reduce((o,k)=>(o[k]
 const rows=(a,all)=>'<ul>'+a.map(([t,c])=>`<li>${esc(t)}: <b>${n(c)}</b>${bar(c/all*100)}</li>`).join('')+'</ul>';
 return frame('آمار و ارقام','فقط از زندگی‌های ذخیره‌شده در همین مرورگر',`<div class="grid">${tile('کل زندگی‌ها',n(lives.length))}${tile('میانگین عمر',dead.length?n(dead.reduce((t,l)=>t+l.age,0)/dead.length)+' سال':'—')}${tile('پرتکرارترین زادگاه',esc(count(lives.map(l=>l.home))[0][0]))}${tile('تصمیم‌ها',n(dec.length))}</div>`)+`<section><h3>انتخاب‌های پرتکرار</h3>${dec.length?rows(count(dec).slice(0,5),dec.length):'<p>هنوز تصمیمی ثبت نشده.</p>'}</section><section><h3>توزیع طول عمر</h3>${dead.length?rows([0,20,40,60,80,100].map(a=>[a<100?`${n(a)} تا ${n(a+19)} سال`:'۱۰۰ سال و بیشتر',dead.filter(l=>l.age>=a&&l.age<a+20).length]),dead.length):'<p>هنوز هیچ زندگی‌ای به پایان نرسیده.</p>'}</section>`},
 guide:()=>'<div class="desc">'+frame('راهنمای روایت زندگی','سه گام تا یک روایت',`<div class="grid">${tile('گام اول','تولد','زادگاه و خانواده تصادفی‌اند.')}${tile('گام دوم','تصمیم','گزینه را انتخاب و سپس تأیید کن.')}${tile('گام سوم','نقشهٔ عمر','رویدادها را دنبال کن.')}</div>${b('new','شروع زندگی','main')}${b('go:stats','دیدن آمار')}`)+'</div>'+`<section>${[['تمرکز سالانه چیست؟','بر ویژگی‌ها و نوع رویدادهای آن سال اثر می‌گذارد.'],['«رویدادهای تلخ کمتر» چه می‌کند؟','احتمال رویدادهای ناخوشایند را کم می‌کند.'],['زندگی‌ها کجا ذخیره می‌شوند؟','فقط در همین مرورگر.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`,
-about:()=>'<div class="desc">'+frame('درباره روایت زندگی','یک شبیه‌سازی خیالی از زندگی در ایران',`<p>زادگاه با وزن تقریبی جمعیت استان‌ها انتخاب می‌شود. رویدادها و ارقام پول ساختگی‌اند و آمار رسمی نیستند.</p><p>فونت: آریو. ساخته‌شده توسط <a href="https://github.com/is4leh" target="_blank" rel="noopener">is4leh ↗</a></p>`)+'</div>'};
+about:()=>'<div class="desc">'+frame('درباره روایت زندگی','یک شبیه‌سازی خیالی از زندگی در ایران',`<p>زادگاه با وزن تقریبی جمعیت استان‌ها انتخاب می‌شود. رویدادها و ارقام پول ساختگی‌اند و آمار رسمی نیستند.</p><p>ساخته‌شده توسط <a href="https://github.com/is4leh" target="_blank" rel="noopener">Is4leh ↗</a></p>`)+'</div>'};
 const LV={major:'رویداد مهم',decision:'تصمیم',end:'پایان'};
 const level=e=>e.lv||(s.dead&&e===s.log.at(-1)?'end':e.a===0?'major':e.t.includes(' ← ')?'decision':e.m?'major':'');
-function life(){const map=`<section class="mapbox"><h2>${esc(s.name)}، ${n(s.age)} ساله</h2><small>${esc(s.city)}، استان ${esc(s.prov)}</small><div class="map">${s.log.map((e,i)=>icon(e).replace('class="ic"',`class="ic ${level(e)} ${i===s.log.length-1?'now':''}"`)).join('')}</div></section>`;
-const ctl=s.dead?frame('پایان یک روایت',`${y(s.born)} تا ${y(s.born+s.age)}`,b('card','دریافت کارت','main')+b('new','زندگی تازه')):`<section class="row">${s.pending?b('ask','پاسخ به پرسش','main'):b('play',timer?'توقف':s.age?'ادامه':'آغاز زندگی'+S,s.age||timer?'main':'main star')+b('jump','تا تصمیم بعدی')}${b('speed',`<span aria-hidden="true">»</span> سرعت <b>${n(speed)}×</b>`,'speed')}</section>`;
-const stats=`<section class="grid">${[['h','سلامتی'],['j','رضایت'],['k','دانش'],['rel','روابط']].map(([k,t])=>tile(t,n(s[k]),bar(+s[k]))).join('')}${tile('پس‌انداز',n(s.cash),`بدهی ${n(s.debt)}`)}</section>`;
-return map+ctl+stats+pulse()+`<section><h3>رویدادها</h3>${b('order','تغییر ترتیب')}<ul>${(old?s.log:[...s.log].reverse()).map(e=>{const v=level(e);return`<li class="${v}">${v?`<span class="tag">${{major:'★',decision:'◆',end:'❧'}[v]} ${LV[v]}</span> `:''}<b>${n(e.a)} سالگی:</b> ${esc(e.t)}</li>`}).join('')}</ul></section>`}
+let shown,state={},stick=true;
+function story(){if(shown!==s.id){shown=s.id;state={};stick=true}
+const cur=s.age/10|0,G10={};s.log.forEach((e,i)=>(G10[e.a/10|0]??=[]).push([e,i]));let keys=Object.keys(G10).map(Number);if(!old)keys.reverse();
+return`<section><div class="row"><h2>رویدادها</h2>${b('order',old?'قدیمی‌ترین اول':'جدیدترین اول')}</div><div class="story" tabindex="0" role="region" aria-label="داستان زندگی">${keys.map(k=>{const list=old?G10[k]:[...G10[k]].reverse();return`<details ${state[k]??k===cur?'open':''}><summary data-g="${k}">${n(k*10)} تا ${n(k*10+9)} سالگی <small>${n(list.length)} رویداد</small></summary><ul>${list.map(([e,i])=>{const v=level(e);return`<li class="${v} ${i===s.log.length-1?'new':''}">${v?`<span class="tag">${LV[v]}</span> `:''}<b>${n(e.a)} سالگی · ${y(s.born+e.a)}</b><br>${esc(e.t)}</li>`}).join('')}</ul></details>`}).join('')}</div><button data-a="latest" hidden>بازگشت به آخرین رویداد</button></section>`}
+const atEnd=x=>old?x.scrollHeight-x.scrollTop-x.clientHeight<40:x.scrollTop<40;
+const grab=()=>{const x=$('.story');return x&&[x.scrollTop,x.scrollHeight]};
+function place(k){const x=$('.story');if(!x)return;if(stick||!k)x.scrollTop=old?x.scrollHeight:0;else x.scrollTop=k[0]+(old?0:x.scrollHeight-k[1]);$('[data-a=latest]').hidden=stick}
+document.addEventListener('scroll',e=>{if(e.target.classList?.contains('story')){stick=atEnd(e.target);$('[data-a=latest]').hidden=stick}},true);
+document.addEventListener('click',e=>{const x=e.target.closest('summary[data-g]');if(x){state[x.dataset.g]=!x.parentNode.open;x.parentNode.classList.add('anim')}
+if(e.target.closest('[data-a=latest]')){stick=true;state={};draw()}});
+function life(){const map=`<section class="mapbox"><h3>نقشهٔ عمر</h3><div class="map">${s.log.map((e,i)=>icon(e).replace('class="ic"',`class="ic ${level(e)} ${i===s.log.length-1?'now':''}"`)).join('')}</div></section>`;
+const head=`<section class="who"><b>${esc(s.name)}</b><span>${n(s.age)} ساله</span><span>سال ${y(s.born+s.age)}</span><span>${esc(s.city)}</span></section>`;
+const ctl=s.dead?frame('پایان یک روایت',`${y(s.born)} تا ${y(s.born+s.age)}`,b('card','دریافت کارت','main')+b('new','زندگی تازه')):`<section class="row">${s.pending?b('ask','پاسخ به پرسش','main'):b('play',timer?'توقف':s.age?'ادامه':'آغاز زندگی'+S,s.age||timer?'main':'main star')+b('jump','تا تصمیم بعدی')}${b('speed',`سرعت <b>${speed.toLocaleString('fa-IR')}×</b>`,'speed')}</section>`;
+const stats=`<section class="grid">${[['h','سلامتی'],['j','رضایت'],['k','دانش'],['rel','روابط']].map(([k,t])=>tile(t,n(s[k]),bar(+s[k]))).join('')}${tile('پس‌انداز',n(s.cash),`بدهی ${n(s.debt)}`)}${tile('درآمد سالانه',n(s.inc))}</section>`;
+return head+story()+ctl+stats+pulse()+map}
 let shut,held,hold;const dlg=document.createElement('dialog');document.body.append(dlg);
 dlg.addEventListener('cancel',()=>{shut=dlg.dataset.k});dlg.addEventListener('close',()=>{if(shut)$('[data-a=ask]')?.focus()});
 function modal(){const q=s&&!s.dead&&s.pending&&G.question(s),k=q&&[s.id,s.age,s.pending].join();if(!q||k===shut){if(dlg.open)dlg.close();return}
@@ -56,10 +67,10 @@ document.addEventListener('pointermove',e=>{if(held&&document.elementFromPoint(e
 document.addEventListener('keydown',e=>{const x=e.target.closest?.('[data-del]');if(!x)return;if(e.key==='Delete')drop(x.dataset.del);else if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press(e)}});
 const nav=a=>a.map(([k,t])=>b('go:'+k,t,'',!s&&page===k?'aria-current="page"':'')).join('');
 function draw(){const view=s?'life':page,f=document.activeElement,key=f?.id?'#'+f.id:f?.dataset?.a&&`[data-a="${f.dataset.a}"]`;
-$('#app').innerHTML=`<header><div class="side ${menu?'open':''}">${nav([['home','خانه'],['stats','آمار و ارقام'],['guide','راهنما']])}</div>${b('go:home','روایت زندگی','brand')}<div class="side end"><span class="${menu?'open':''}">${nav([['about','درباره'],['themes','پوسته']])}</span>${b('theme','<i></i>','tg',`role="switch" aria-label="تم تیره" aria-checked="${document.documentElement.dataset.theme==='dark'}"`)}${b('menu','☰','burger',`aria-label="فهرست" aria-expanded="${!!menu}"`)}</div></header><main data-new="${view!==last}">${s?life():VIEW[page]()}</main><footer>ساخته‌شده توسط <a href="https://github.com/is4leh" target="_blank" rel="noopener">is4leh ↗</a></footer>`;
-modal();last=view;if(key)$(key)?.focus({preventScroll:true})}
+const kept=grab();$('#app').innerHTML=`<header><div class="side ${menu?'open':''}">${nav([['home','خانه'],['stats','آمار و ارقام'],['guide','راهنما']])}</div>${b('go:home','روایت زندگی','brand')}<div class="side end"><span class="${menu?'open':''}">${nav([['about','درباره'],['themes','پوسته']])}</span>${b('theme','<i></i>','tg',`role="switch" aria-label="تم تیره" aria-checked="${document.documentElement.dataset.theme==='dark'}"`)}${b('menu','☰','burger',`aria-label="فهرست" aria-expanded="${!!menu}"`)}</div></header><main data-new="${view!==last}">${s?life():VIEW[page]()}</main><footer>ساخته‌شده توسط <a href="https://github.com/is4leh" target="_blank" rel="noopener">Is4leh ↗</a></footer>`;
+place(kept);modal();last=view;if(key)$(key)?.focus({preventScroll:true})}
 function card(){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;x.fillStyle='#0d1423';x.fillRect(0,0,1080,1350);x.strokeStyle='#cfae6a';x.strokeRect(40,40,1000,1270);x.fillStyle='#ede6d3';x.textAlign='center';x.direction='rtl';
-[['روایت زندگی'],[s.name],[`${s.city}، ${s.prov}`],[`${y(s.born)} تا ${y(s.born+s.age)}`],[`${n(s.age)} سال`],...s.log.filter(e=>e.m).slice(-6,-1).map(e=>[e.t,30]),['is4leh',28]].forEach(([t,z=52],i)=>{x.font=z+'px V';x.fillText(t,540,160+i*105,960)});
+[['روایت زندگی'],[s.name],[`${s.city}، ${s.prov}`],[`${y(s.born)} تا ${y(s.born+s.age)}`],[`${n(s.age)} سال`],...s.log.filter(e=>e.m).slice(-6,-1).map(e=>[e.t,30]),['Is4leh',28]].forEach(([t,z=52],i)=>{x.font=z+'px V';x.fillText(t,540,160+i*105,960)});
 const a=document.createElement('a');a.href=c.toDataURL();a.download='ravayat.png';a.click()}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-a]')?.dataset.a;if(!d)return;const[a,v]=d.split(':');
 if(['go','new','open','cont'].includes(a)){sel=null;menu=0}
@@ -71,10 +82,10 @@ if(a==='go'){stop();page=v;s=null}
 if(a==='new'||a==='roll'){stop();s=null;page='new';draft=G.random(lives)}
 if(a==='code'){const c=G.code($('#code').value);if(c)draft=c;else alert('کد باید دقیقاً هفت رقم باشد')}
 if(a==='full'){s=G.full(draft);s.id=Date.now()+'';old=true;page='home';save()}
-if(a==='start'){s=draft;s.id=Date.now()+'';page='home';save()}
+if(a==='start'){s=draft;s.id=Date.now()+'';speed=.5;page='home';save()}
 if(a==='cont')s=lives.find(l=>!l.dead);if(a==='open')s=lives.find(l=>l.id===v);
 if(a==='play')timer?stop():play();
-if(a==='speed'){speed=[1,2,4,8,12,16][([1,2,4,8,12,16].indexOf(speed)+1)%6];if(timer)play()}
+if(a==='speed'){speed=[.5,1,2,4,8,12,16][([.5,1,2,4,8,12,16].indexOf(speed)+1)%7];if(timer)play()}
 if(a==='later'){shut=dlg.dataset.k;dlg.close()}if(a==='ask'){shut=null}
 if(a==='jump'){stop();if(!s.pending){do G.step(s,mild);while(!s.dead&&!s.pending);save()}}
 if(a==='ok'&&sel!==null){G.choose(s,sel);sel=null;save();play()}

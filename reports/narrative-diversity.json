@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-31T06:37:29.221Z",
+ "generated": "2026-12-31T06:51:33.950Z",
  "seed": 12345,
  "count": 10000,
  "mode": "narrative",
- "runtimeMs": 13987,
- "msPerLife": 1.3987,
+ "runtimeMs": 21646,
+ "msPerLife": 2.1646,
  "lifespan": {
-  "mean": 67.22,
-  "median": 68,
+  "mean": 67.16,
+  "median": 69,
   "min": 16,
   "max": 105,
-  "sd": 21.21,
+  "sd": 21.17,
   "percentiles": {
-   "p5": 27,
+   "p5": 26,
    "p25": 55,
    "p75": 82,
    "p95": 102
@@ -20,145 +20,241 @@
   "bins": [
    [
     "0-17",
-    9
+    8
    ],
    [
     "18-29",
-    690
+    675
    ],
    [
     "30-44",
-    849
+    863
    ],
    [
     "45-59",
-    1784
+    1793
    ],
    [
     "60-74",
-    2732
+    2755
    ],
    [
     "75-89",
-    2609
+    2584
    ],
    [
     "90-99",
-    539
+    560
    ],
    [
     "100-200",
-    788
+    762
    ]
   ],
   "note": "همهٔ عمرها از کد هفت‌رقمی تعیین می‌شوند (فقط انتخاب‌ها کمی تغییرشان می‌دهد)؛ آمار واقعی ایران نیست."
  },
  "templates": {
-  "available": 117,
-  "used": 129,
-  "libraryUsed": 117,
+  "available": 163,
+  "used": 173,
+  "libraryUsed": 163,
   "most": [
    [
-    "سالی آرام گذشت.",
-    10734
+    "achieve2",
+    6751
    ],
    [
-    "travel1",
-    7774
+    "achieve1",
+    6733
    ],
    [
-    "travel0",
-    7770
+    "هدفمندی یارانه‌ها خرج خانه را تغییر داد.",
+    6348
    ],
    [
-    "travel2",
-    7737
+    "همه‌گیری کرونا دیدارها را کم کرد.",
+    6215
    ],
    [
-    "calm6",
-    7614
+    "reunion1",
+    6107
    ],
    [
-    "calm7",
-    7592
+    "recovery1",
+    6096
    ],
    [
-    "calm3",
-    7592
+    "recovery2",
+    6095
    ],
    [
-    "calm4",
-    7588
+    "reunion2",
+    6091
    ],
    [
-    "calm0",
-    7579
+    "hardship2",
+    5933
    ],
    [
-    "calm1",
-    7574
+    "hardship1",
+    5884
    ]
   ],
   "least": [
    [
-    "دوستی قدیمی را دوباره پیدا کرد.",
-    196
+    "aging3",
+    194
    ],
    [
-    "در کار خیر محله کمک کرد.",
-    202
-   ],
-   [
-    "aging2",
-    219
-   ],
-   [
-    "debt0",
-    368
-   ],
-   [
-    "debt1",
-    374
+    "دردی تازه او را به پزشک کشاند.",
+    200
    ],
    [
     "debt2",
-    381
+    293
    ],
    [
-    "uni1",
-    440
+    "debt3",
+    294
    ],
    [
-    "uni0",
-    448
-   ],
-   [
-    "uni3",
-    459
+    "uni4",
+    316
    ],
    [
     "uni2",
-    480
+    318
+   ],
+   [
+    "uni3",
+    320
+   ],
+   [
+    "debt1",
+    332
+   ],
+   [
+    "خاطراتش را برای جوان‌ترها گفت.",
+    333
+   ],
+   [
+    "باغچه‌اش امسال پرگل شد.",
+    333
    ]
   ],
-  "repeatsPerLife": 2.833,
-  "consecutiveSameCategoryPct": 1.49
+  "repeatsPerLife": 0.829,
+  "consecutiveSameCategoryPct": 1.17
  },
  "sequences": {
   "duplicates": 5,
-  "meanTrigramJaccardPct": 0.03,
+  "meanTrigramJaccardPct": 0.01,
   "sampledPairs": 1000
  },
  "decisions": {
   "unique": 108
  },
  "names": {
-  "unique": 35,
-  "topSharePct": 7.26
+  "unique": 4793,
+  "topSharePct": 0.08
  },
  "introductions": 40,
+ "introAvailable": 40,
+ "topIntros": [
+  [
+   "29",
+   271
+  ],
+  [
+   "7",
+   268
+  ],
+  [
+   "38",
+   268
+  ]
+ ],
+ "unresolved": 0,
+ "categories": {
+  "calm": 53649,
+  "child": 15150,
+  "old": 62670,
+  "health": 27791,
+  "family": 34742,
+  "school": 13384,
+  "schoolmate": 8707,
+  "surprise": 13999,
+  "daily": 57299,
+  "community": 32671,
+  "growth": 31714,
+  "unifriend": 2993,
+  "debt": 919,
+  "career": 15232,
+  "hardship": 17652,
+  "marriage": 9632,
+  "work": 16105,
+  "setback": 12259,
+  "achieve": 13484,
+  "venture": 15537,
+  "love": 3585,
+  "travel": 11648,
+  "gain": 14430,
+  "mentor": 14960,
+  "recovery": 12191,
+  "reunion": 12198,
+  "parent": 2742,
+  "migration": 10482,
+  "friend": 10679,
+  "romance": 6232,
+  "retire": 5618,
+  "aging": 7573,
+  "uni": 1299
+ },
+ "travelPct": 2.05,
+ "deaths": {
+  "earlyUnder45": 1546,
+  "adult18to59": 3331,
+  "elderly60plus": 6661,
+  "longLived90plus": 1322,
+  "endings": "همهٔ پایان‌ها از کد می‌آیند؛ مرگ طبیعیِ جدا نداریم."
+ },
+ "relationshipEventsByRole": {
+  "d": 20223,
+  "b": 11962,
+  "t": 7992,
+  "o": 8707,
+  "u": 2993,
+  "n": 27296,
+  "s": 11959,
+  "w": 13731,
+  "k": 12230,
+  "a": 2730,
+  "g": 13136,
+  "m": 17434,
+  "f": 22877,
+  "c": 2936,
+  "l": 6232
+ },
+ "relationshipTemplates": 57,
+ "reconnections": 12198,
+ "firstNames": 108,
+ "surnames": 55,
+ "repeatedFullNames": 2905,
+ "namesByBirthDecade": {
+  "1300": 541,
+  "1310": 681,
+  "1320": 847,
+  "1330": 872,
+  "1340": 902,
+  "1350": 947,
+  "1360": 912,
+  "1370": 695,
+  "1380": 559,
+  "1390": 580,
+  "1400": 316
+ },
+ "categorySequenceJaccardPct": 1.24,
+ "comparison": "Jaccard سه‌تایی‌ها روی ۱۰۰۰ جفت از ۲۰۰۰ زندگی نخست",
  "relationships": {
-  "mentions": 132948
+  "mentions": 182438
  },
  "anomalies": 0
 }

@@ -18,4 +18,4 @@ s.tally[tag]=(s.tally[tag]||0)+1;s.log.push({a:s.age,t:`${q.q} ← ${t}`,m:1,lv:
 if(s.end&&!s.end[1].includes('جنگ')){const d=tag==='س'?1:k==='خ-'?-1:0;s.end[0]=Math.max(s.end[1].includes('دراز')?96:s.age+1,Math.min(105,s.end[0]+d))}
 if(G.R(s)<.5)s.q.push([s.age+3+(G.R(s)*15|0),pick(s,B.E[k]).replace('{c}',t),[]]);s.pending=null;s.opts=null};
 G.random=(lives=[])=>{let best,score=-1;for(let i=0;i<40;i++){const c=String(Math.random()*1e7|0).padStart(7,'0'),s=G.code(c),d=Math.min(7,...lives.slice(0,10).map(l=>[...c].filter((x,j)=>x!==l.code?.[j]).length))-(lives.slice(0,5).some(l=>l.pi===s.pi)?7:0);if(d>score){best=s;score=d}}
-const names=B.N[best.sex].filter(x=>!lives.slice(0,20).some(l=>l.name===x));if(names.length&&Math.random()<.7){const x=names[Math.random()*names.length|0];best.log[0].t=best.log[0].t.replace(best.name,x);best.name=x}seen.n++;keep();return best}})();
+seen.n++;keep();return best}})();
