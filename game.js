@@ -39,5 +39,5 @@ if(s.end?s.age>=s.end[0]:s.age>=105||s.h<=0||R(s)<.00012*Math.exp(.083*s.age)*(1
 const d=D.find(d=>!s.used[d[0]]&&s.age>=d[1]&&s.age<=d[2]&&(!d[3]||d[3](s)));
 if(d){s.used[d[0]]=s.age;s.pending=d[0];return}
 const all=[];EV.forEach((e,i)=>e[4].split('|').forEach((t,n)=>{const id=i+'.'+n,bad=e[3][1]<0;if(s.age<e[0]||s.age>e[1]||s.age-(s.used[id]??-99)<12||(bad&&mild&&R(s)<.8))return;for(let w=e[2]===s.focus?3:1;w--;)all.push([id,t,e[3]])}));
-if(all.length&&R(s)<.85){const[id,t,e]=pick(s,all);s.used[id]=s.age;fx(s,e);log(s,t)}else log(s,'سالی آرام گذشت.')}
-globalThis.G={P,birth,step,choose,question,R}})();
+if(G.event&&G.event(s,mild))return;if(all.length&&R(s)<.85){const[id,t,e]=pick(s,all);s.used[id]=s.age;fx(s,e);log(s,t)}else log(s,'سالی آرام گذشت.')}
+globalThis.G={EV,P,birth,step,choose,question,R}})();
