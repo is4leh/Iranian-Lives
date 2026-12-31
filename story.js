@@ -16,7 +16,7 @@ s.code=c;s.born=YEAR[k[1]]+(G.R(t)*(YEAR[k[1]+1]-YEAR[k[1]])|0);s.wealth=[0,0,0,
 s.h=[80,70,65,75,75,60,65,95,70,75][k[3]];
 let age=k[6]===9?96+(G.R(t)*6|0):50+(G.R(t)*38|0),end=k[6];
 if(end===7){const a=1360+(G.R(t)*7|0)-s.born;if(a>=18&&a<=55)age=a;else{end=2;s.note='پایانِ «جنگ» با سال تولد سازگار نبود و تغییر کرد.'}}
-s.end=[age,END[end]];s.family=FAM[k[2]];
+if(end>2&&end<7&&G.R(t)<.35)age=18+(G.R(t)*30|0);s.end=[age,END[end]];s.family=FAM[k[2]];
 s.q=[[12+(G.R(t)*25|0),TURN[k[5]],[0,k[5]===4?10:-6,4]]];
 s.log=[{a:0,t:`${s.name} در ${PLACE[k[0]]} ${s.city} (استان ${s.prov}) در ${FAM[k[2]]} ${BIRTH[k[3]]}؛ کودکی ${TRAIT[k[4]]} شد.`,m:1}];return s};
 G.random=(lives=[])=>{let s;for(let i=0;i<8;i++){s=G.code(String(Math.random()*1e7|0).padStart(7,'0'));if(!lives.slice(0,5).some(l=>l.pi===s.pi))break}return s};

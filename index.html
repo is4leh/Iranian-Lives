@@ -1,14 +1,14 @@
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>روایت زندگی</title>
 <link rel="stylesheet" href="style.css">
 <div id="app"><div class="loader" role="status" aria-label="در حال بارگذاری"></div></div>
-<script src="game.js"></script><script src="story.js"></script><script>
+<script src="game.js"></script><script src="story.js"></script><script src="choices.js"></script><script>
 const $=q=>document.querySelector(q),n=x=>Math.round(x).toLocaleString('fa-IR'),y=x=>x.toLocaleString('fa-IR',{useGrouping:false}),esc=x=>String(x).replace(/[<>&"]/g,c=>`&#${c.charCodeAt()};`);
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{alert('ذخیره ممکن نشد')}};
 let lives=get('rv-lives')||[],s=null,timer,speed=1,auto=false,mild=get('rv-mild'),old=false;
 const theme=t=>document.documentElement.dataset.theme=t;theme(get('rv-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 const save=()=>s&&set('rv-lives',lives=[s,...lives.filter(l=>l.id!==s.id)]);
 const stop=()=>{clearInterval(timer);timer=0};
-function tick(){if(s.pending&&auto)G.choose(s,G.R(s)*G.question(s)[1].length|0);G.step(s,mild);if(s.dead||(s.pending&&!auto))stop();save();draw()}
+function tick(){G.step(s,mild);if(s.dead||(s.pending&&!auto))stop();save();draw()}
 const play=()=>{stop();timer=setInterval(tick,1600/speed)};
 let page='home',draft,sel=null,menu=0,last;
 const PAL=[['ivory','عاج و فیروزه','#287f83','#b49a75','#f5f2eb'],['night','شب لاجوردی','#1b2b4d','#cfae6a','#0d1423'],['brick','سنگ و خشت','#a4502f','#b9825a','#f4ece2'],['garden','باغ ایرانی','#2f6a47','#8fae8a','#f1f4ec'],['ruby','یاقوت و کاشی','#8e2438','#2f8f96','#f8f0e6'],['desert','صبح کویر','#93522a','#d9a866','#fbf2e2']];
@@ -19,14 +19,14 @@ const bar=v=>{v=Math.max(0,Math.min(100,v||0));return`<span class="bar" role="pr
 const S='<i aria-hidden="true"></i>'.repeat(3);
 const IC=[['پایان|درگذشت|جان ','M5 19C5 8 12 4 20 4c0 10-6 15-15 15l9-9','پایان زندگی'],['دنیا آمد|قصه|کودک','M12 8a4 4 0 100 8 4 4 0 000-8M12 2v3m0 14v3M2 12h3m14 0h3','تولد و کودکی'],['مدرسه|درس|دانشگاه|معلم|امتحان|کتاب','M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5','آموزش'],['تب|بیماری|پزشک|ورزش|پیاده|سلامت','M3 12h4l3-7 4 14 3-7h4','سلامت'],['خانواده|ازدواج|فرزند|دوست|والدین|دلبستگی','M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z','خانواده و روابط'],['کوچ|سفر|کشور','M12 22s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12zM12 8v4','سفر و مهاجرت'],['کار|شغل|پروژه|بازنشست','M3 8h18v12H3zM9 8V4h6v4','کار'],['خرج|وام|ورشکست|پول|یارانه','M12 3a9 9 0 100 18 9 9 0 000-18M9 10h6m-6 4h6','مالی'],['','M12 3l3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z','رویداد']];
 const icon=e=>{const c=IC.find(c=>new RegExp(c[0]).test(e.t)),l=`${n(e.a)} سالگی، ${c[2]}`;return`<span class="ic" role="img" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24"><path d="${c[1]}"/></svg></span>`};
-const SKULL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a9 9 0 00-5 16v3h3v-2h1v2h2v-2h1v2h3v-3a9 9 0 00-5-16M8.5 14a2 2 0 110-4 2 2 0 010 4m7 0a2 2 0 110-4 2 2 0 010 4"/></svg><span>حذف</span>';
+const SKULL='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a9 9 0 00-5 16v3h3v-2h1v2h2v-2h1v2h3v-3a9 9 0 00-5-16M8.5 14a2 2 0 110-4 2 2 0 010 4m7 0a2 2 0 110-4 2 2 0 010 4"/></svg><span>نگه دارید</span>';
 const pulse=()=>{const v=((+s.h||50)+(+s.j||50))/2,t=2.4-v*.012,pts=s.dead?'0,24 400,24':[0,1,2,3,4].map(i=>[[0,24],[24,24],[34,46],[52,2],[62,24],[80,24]].map(([x,y])=>`${x+i*80},${y}`).join(' ')).join(' ');
 return`<section class="pulse"><h3>وضعیت زندگی: ${s.dead?'پایان‌یافته':v>65?'سرزنده':v>35?'معمولی':'دشوار'}</h3><svg viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><polyline opacity=".25" points="${pts}"/><polyline pathLength="100" class="${s.dead?'':'run'}" style="animation-duration:${t}s;animation-delay:-${performance.now()/1000%t}s" points="${pts}"/></svg><small>نمادی از سلامت و رضایت شخصیت؛ دادهٔ پزشکی نیست.</small></section>`};
 const tile=(t,v,x='')=>`<div class="tile"><small>${t}</small><strong>${v}</strong>${x}</div>`;
 const frame=(t,sub,body)=>`<section class="frame"><h1>${t}</h1><p>${sub}</p>${body}</section>`;
 const VIEW={
 home:()=>frame('روایت زندگی','یک زندگی در ایران، هزاران مسیر متفاوت. در جایی به دنیا می‌آیی که انتخابش نکرده‌ای؛ باقی راه را خودت می‌سازی.',b('new','شروع یک زندگی جدید'+S,'main wide star')+(lives.some(l=>!l.dead)?b('cont','ادامه زندگی قبلی','wide'):'')+`<div><label><input type="checkbox" id="mild" ${mild?'checked':''}> رویدادهای تلخ کمتر</label></div>`)+
-`<section><h2>زندگی‌های ذخیره‌شده (${n(lives.length)})</h2><ul>${lives.map(l=>`<li class="row"><span><b>${esc(l.name)}</b>، ${esc(l.city)}، ${n(l.age)} سال</span><span>${b('open:'+esc(l.id),l.dead?'دیدن':'ادامه')}${b('del:'+esc(l.id),SKULL,'del','aria-label="حذف زندگی" title="حذف زندگی"')}</span></li>`).join('')||'<li>هنوز روایتی ثبت نشده است. اولین زندگی را شروع کن.</li>'}</ul></section>`,
+`<section><h2>زندگی‌های ذخیره‌شده (${n(lives.length)})</h2><ul>${lives.map(l=>`<li class="row"><span><b>${esc(l.name)}</b>، ${esc(l.city)}، ${n(l.age)} سال</span><span>${b('open:'+esc(l.id),l.dead?'دیدن':'ادامه')}${`<button class="del" data-del="${esc(l.id)}" aria-label="حذف؛ برای حذف نگه دارید یا کلید Delete را بزنید" title="برای حذف نگه دارید">${SKULL}</button>`}</span></li>`).join('')||'<li>هنوز روایتی ثبت نشده است. اولین زندگی را شروع کن.</li>'}</ul></section>`,
 new:()=>{const d=draft;return frame('آغاز یک روایت جدید','سرنوشت نقطهٔ شروع را انتخاب کرده است.',`<div class="grid">${tile('نام',d.name)}${tile('سال تولد',y(d.born))}${tile('زادگاه',d.city,d.prov)}${tile('خانواده',d.family)}${tile('وضع مالی',['تنگ','متوسط','خوب'][d.wealth])}${tile('سلامت اولیه',n(d.h),bar(d.h))}</div><div><label>کد هفت‌رقمی <input id="code" inputmode="numeric" maxlength="7" size="9" value="${d.code}"></label>${b('code','ساخت با این کد')}</div><p>${d.note||''}</p>${b('full','داستان کامل')}${b('start','وارد دنیا شو'+S,'main wide star')}${b('roll','تولید دوباره','wide')}${b('go:home','بازگشت')}`)},
 themes:()=>frame('پوسته و ظاهر سایت','رنگ فضای روایت را انتخاب کن.',`<div class="grid">${PAL.map(p=>b('pal:'+p[0],`<span class="sw">${[p[4],p[2],p[3]].map(c=>`<i style="background:${c}"></i>`).join('')}</span>${p[1]}`,'tile',`aria-pressed="${p[0]===(document.documentElement.dataset.theme==='dark'?'night':pal)}"`)).join('')}</div>`),
 stats:()=>{if(!lives.length)return frame('آمار و ارقام','هنوز داده‌ای نیست.',b('new','شروع یک زندگی','main'));
@@ -35,13 +35,29 @@ const rows=(a,all)=>'<ul>'+a.map(([t,c])=>`<li>${esc(t)}: <b>${n(c)}</b>${bar(c/
 return frame('آمار و ارقام','فقط از زندگی‌های ذخیره‌شده در همین مرورگر',`<div class="grid">${tile('کل زندگی‌ها',n(lives.length))}${tile('میانگین عمر',dead.length?n(dead.reduce((t,l)=>t+l.age,0)/dead.length)+' سال':'—')}${tile('پرتکرارترین زادگاه',esc(count(lives.map(l=>l.home))[0][0]))}${tile('تصمیم‌ها',n(dec.length))}</div>`)+`<section><h3>انتخاب‌های پرتکرار</h3>${dec.length?rows(count(dec).slice(0,5),dec.length):'<p>هنوز تصمیمی ثبت نشده.</p>'}</section><section><h3>توزیع طول عمر</h3>${dead.length?rows([0,20,40,60,80,100].map(a=>[a<100?`${n(a)} تا ${n(a+19)} سال`:'۱۰۰ سال و بیشتر',dead.filter(l=>l.age>=a&&l.age<a+20).length]),dead.length):'<p>هنوز هیچ زندگی‌ای به پایان نرسیده.</p>'}</section>`},
 guide:()=>'<div class="desc">'+frame('راهنمای روایت زندگی','سه گام تا یک روایت',`<div class="grid">${tile('گام اول','تولد','زادگاه و خانواده تصادفی‌اند.')}${tile('گام دوم','تصمیم','گزینه را انتخاب و سپس تأیید کن.')}${tile('گام سوم','نقشهٔ عمر','رویدادها را دنبال کن.')}</div>${b('new','شروع زندگی','main')}${b('go:stats','دیدن آمار')}`)+'</div>'+`<section>${[['تمرکز سالانه چیست؟','بر ویژگی‌ها و نوع رویدادهای آن سال اثر می‌گذارد.'],['«رویدادهای تلخ کمتر» چه می‌کند؟','احتمال رویدادهای ناخوشایند را کم می‌کند.'],['زندگی‌ها کجا ذخیره می‌شوند؟','فقط در همین مرورگر.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`,
 about:()=>'<div class="desc">'+frame('درباره روایت زندگی','یک شبیه‌سازی خیالی از زندگی در ایران',`<p>زادگاه با وزن تقریبی جمعیت استان‌ها انتخاب می‌شود. رویدادها و ارقام پول ساختگی‌اند و آمار رسمی نیستند.</p><p>فونت: آریو. ساخته‌شده توسط <a href="https://github.com/is4leh" target="_blank" rel="noopener">is4leh ↗</a></p>`)+'</div>'};
-function life(){const q=s.pending&&G.question(s);let h=`<section class="grid">${tile(esc(s.name),n(s.age)+' سال',esc(s.city))}${[['h','سلامتی'],['j','رضایت'],['k','دانش'],['rel','روابط']].map(([k,t])=>tile(t,n(s[k]),bar(+s[k]))).join('')}${tile('پس‌انداز (میلیون تومان)',n(s.cash),`بدهی ${n(s.debt)}، درآمد ${n(s.inc)}`)}</section>`;
-h+=pulse();if(s.dead)h+=frame('پایان یک روایت',`${y(s.born)} تا ${y(s.born+s.age)}`,b('card','دریافت کارت','main')+b('new','زندگی تازه'));
-else h+=(q?`<section class="frame" role="group" aria-label="تصمیم"><h2>${q[0]}</h2><p>${n(s.age)} سالگی</p><div class="grid">${q[1].map((t,i)=>b('pick:'+i,t,'tile',`aria-pressed="${sel===i}"`)).join('')}</div>${b('ok','ثبت تصمیم و ادامه','main wide',sel===null?'disabled':'')}</section>`:'')+`<section>${b('play',timer?'توقف':s.age?'ادامه':'آغاز زندگی'+S,s.age||timer?'main':'main star')}${b('one','یک سال')}${b('jump','تا تصمیم بعدی')}<select id="speed" aria-label="سرعت">${[1,2,4,8,12,16].map(v=>`<option value="${v}" ${v==speed?'selected':''}>${n(v)}×</option>`).join('')}</select><select id="focus" aria-label="تمرکز امسال">${'سلامتی,آموزش,خانواده,شغل,پس‌انداز,روابط اجتماعی,رشد فردی'.split(',').map(v=>`<option ${v==s.focus?'selected':''}>${v}</option>`).join('')}</select><label><input type="checkbox" id="auto" ${auto?'checked':''}> تصمیم خودکار</label></section>`;
-return h+`<section><h3>نقشهٔ عمر</h3><div class="map">${s.log.map(icon).join('')}</div>${b('order','تغییر ترتیب')}<ul>${(old?s.log:[...s.log].reverse()).map(e=>`<li><b>${n(e.a)} سالگی:</b> ${esc(e.t)}</li>`).join('')}</ul></section>`}
+const LV={major:'رویداد مهم',decision:'تصمیم',end:'پایان'};
+const level=e=>e.lv||(s.dead&&e===s.log.at(-1)?'end':e.a===0?'major':e.t.includes(' ← ')?'decision':e.m?'major':'');
+function life(){const map=`<section class="mapbox"><h2>${esc(s.name)}، ${n(s.age)} ساله</h2><small>${esc(s.city)}، استان ${esc(s.prov)}</small><div class="map">${s.log.map((e,i)=>icon(e).replace('class="ic"',`class="ic ${level(e)} ${i===s.log.length-1?'now':''}"`)).join('')}</div></section>`;
+const ctl=s.dead?frame('پایان یک روایت',`${y(s.born)} تا ${y(s.born+s.age)}`,b('card','دریافت کارت','main')+b('new','زندگی تازه')):`<section class="row">${s.pending?b('ask','پاسخ به پرسش','main'):b('play',timer?'توقف':s.age?'ادامه':'آغاز زندگی'+S,s.age||timer?'main':'main star')+b('jump','تا تصمیم بعدی')}${b('speed',`<span aria-hidden="true">»</span> سرعت <b>${n(speed)}×</b>`,'speed')}</section>`;
+const stats=`<section class="grid">${[['h','سلامتی'],['j','رضایت'],['k','دانش'],['rel','روابط']].map(([k,t])=>tile(t,n(s[k]),bar(+s[k]))).join('')}${tile('پس‌انداز',n(s.cash),`بدهی ${n(s.debt)}`)}</section>`;
+return map+ctl+stats+pulse()+`<section><h3>رویدادها</h3>${b('order','تغییر ترتیب')}<ul>${(old?s.log:[...s.log].reverse()).map(e=>{const v=level(e);return`<li class="${v}">${v?`<span class="tag">${{major:'★',decision:'◆',end:'❧'}[v]} ${LV[v]}</span> `:''}<b>${n(e.a)} سالگی:</b> ${esc(e.t)}</li>`}).join('')}</ul></section>`}
+let shut,held,hold;const dlg=document.createElement('dialog');document.body.append(dlg);
+dlg.addEventListener('cancel',()=>{shut=dlg.dataset.k});dlg.addEventListener('close',()=>{if(shut)$('[data-a=ask]')?.focus()});
+function modal(){const q=s&&!s.dead&&s.pending&&G.question(s),k=q&&[s.id,s.age,s.pending].join();if(!q||k===shut){if(dlg.open)dlg.close();return}
+if(!dlg.open||dlg.dataset.k!==k){dlg.dataset.k=k;dlg.setAttribute('aria-label',q[0]);dlg.innerHTML=`<small>${esc(s.name)}، ${n(s.age)} سالگی</small><h2>${q[0]}</h2>${q[1].map((t,i)=>b('pick:'+i,t,'opt')).join('')}${b('ok','ثبت تصمیم و ادامه','main')}${b('later','بستن')}`;if(!dlg.open)dlg.showModal()}
+dlg.querySelectorAll('.opt').forEach((o,i)=>o.setAttribute('aria-pressed',sel===i));dlg.querySelector('[data-a=ok]').disabled=sel===null}
+const drop=id=>{const i=lives.findIndex(l=>l.id===id);if(i<0)return;const[l]=lives.splice(i,1);set('rv-lives',lives);draw();
+const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML='زندگی حذف شد <button>برگرداندن</button>';document.body.append(t);
+t.querySelector('button').onclick=()=>{lives.splice(i,0,l);set('rv-lives',lives);t.remove();draw()};setTimeout(()=>t.remove(),6000)};
+const cancel=()=>{clearTimeout(hold);held?.classList.remove('holding');held=null};
+const press=e=>{const x=e.target.closest?.('[data-del]');if(!x||held)return;held=x;x.classList.add('holding');hold=setTimeout(()=>{const id=x.dataset.del;cancel();drop(id)},850)};
+document.addEventListener('pointerdown',e=>{if(e.button===0)press(e)});['pointerup','pointercancel','keyup','focusout'].forEach(v=>document.addEventListener(v,cancel));
+document.addEventListener('pointermove',e=>{if(held&&document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-del]')!==held)cancel()});
+document.addEventListener('keydown',e=>{const x=e.target.closest?.('[data-del]');if(!x)return;if(e.key==='Delete')drop(x.dataset.del);else if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();press(e)}});
+const nav=a=>a.map(([k,t])=>b('go:'+k,t,'',!s&&page===k?'aria-current="page"':'')).join('');
 function draw(){const view=s?'life':page,f=document.activeElement,key=f?.id?'#'+f.id:f?.dataset?.a&&`[data-a="${f.dataset.a}"]`;
-$('#app').innerHTML=`<header>${b('go:home','روایت زندگی','brand')}${b('menu','☰','burger',`aria-label="فهرست" aria-expanded="${!!menu}"`)}${b('theme','<i></i>','tg',`role="switch" aria-label="تم تیره" aria-checked="${document.documentElement.dataset.theme==='dark'}"`)}<nav class="${menu?'open':''}">${[['home','خانه'],['themes','پوسته'],['about','درباره'],['guide','راهنما'],['stats','آمار و ارقام']].map(([k,t])=>b('go:'+k,t,'',view===k?'aria-current="page"':'')).join('')}</nav></header><main data-new="${view!==last}">${s?life():VIEW[page]()}</main><footer>ساخته‌شده توسط <a href="https://github.com/is4leh" target="_blank" rel="noopener">is4leh ↗</a></footer>`;
-last=view;if(key)$(key)?.focus({preventScroll:true})}
+$('#app').innerHTML=`<header><div class="side ${menu?'open':''}">${nav([['home','خانه'],['stats','آمار و ارقام'],['guide','راهنما']])}</div>${b('go:home','روایت زندگی','brand')}<div class="side end"><span class="${menu?'open':''}">${nav([['about','درباره'],['themes','پوسته']])}</span>${b('theme','<i></i>','tg',`role="switch" aria-label="تم تیره" aria-checked="${document.documentElement.dataset.theme==='dark'}"`)}${b('menu','☰','burger',`aria-label="فهرست" aria-expanded="${!!menu}"`)}</div></header><main data-new="${view!==last}">${s?life():VIEW[page]()}</main><footer>ساخته‌شده توسط <a href="https://github.com/is4leh" target="_blank" rel="noopener">is4leh ↗</a></footer>`;
+modal();last=view;if(key)$(key)?.focus({preventScroll:true})}
 function card(){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;x.fillStyle='#0d1423';x.fillRect(0,0,1080,1350);x.strokeStyle='#cfae6a';x.strokeRect(40,40,1000,1270);x.fillStyle='#ede6d3';x.textAlign='center';x.direction='rtl';
 [['روایت زندگی'],[s.name],[`${s.city}، ${s.prov}`],[`${y(s.born)} تا ${y(s.born+s.age)}`],[`${n(s.age)} سال`],...s.log.filter(e=>e.m).slice(-6,-1).map(e=>[e.t,30]),['is4leh',28]].forEach(([t,z=52],i)=>{x.font=z+'px V';x.fillText(t,540,160+i*105,960)});
 const a=document.createElement('a');a.href=c.toDataURL();a.download='ravayat.png';a.click()}
@@ -57,13 +73,13 @@ if(a==='code'){const c=G.code($('#code').value);if(c)draft=c;else alert('کد ب
 if(a==='full'){s=G.full(draft);s.id=Date.now()+'';old=true;page='home';save()}
 if(a==='start'){s=draft;s.id=Date.now()+'';page='home';save()}
 if(a==='cont')s=lives.find(l=>!l.dead);if(a==='open')s=lives.find(l=>l.id===v);
-if(a==='del'&&confirm('حذف شود؟'))set('rv-lives',lives=lives.filter(l=>l.id!==v));
 if(a==='play')timer?stop():play();
-if(a==='one'){stop();return tick()}
+if(a==='speed'){speed=[1,2,4,8,12,16][([1,2,4,8,12,16].indexOf(speed)+1)%6];if(timer)play()}
+if(a==='later'){shut=dlg.dataset.k;dlg.close()}if(a==='ask'){shut=null}
 if(a==='jump'){stop();if(!s.pending){do G.step(s,mild);while(!s.dead&&!s.pending);save()}}
 if(a==='ok'&&sel!==null){G.choose(s,sel);sel=null;save();play()}
 if(a==='order')old=!old;if(a==='card')card();
 draw()});
-document.addEventListener('change',async e=>{const t=e.target;if(t.id==='speed'){speed=+t.value;if(timer)play()}if(t.id==='focus'){s.focus=t.value;save()}if(t.id==='auto'){auto=t.checked;if(auto&&s.pending)play()}if(t.id==='mild')set('rv-mild',mild=t.checked)});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='mild')set('rv-mild',mild=t.checked)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stop();draw()}});draw();
 </script></html>

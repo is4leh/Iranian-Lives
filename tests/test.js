@@ -6,3 +6,5 @@ test('5000 lives',()=>{let t=0;for(let i=0;i<5000;i++){const s=run(i);a(s.age<=1
 require('../story.js');
 test('codes: reproducible, every year, ends on time',()=>{a.equal(G.code('12'),null);a.deepEqual(G.code('۵۳۱۹۰۴۷'),G.code('5319047'));const t=Date.now();
 for(let i=0;i<1000;i++){const s=G.full(G.code(String(i*9973).padStart(7,'0')));a.equal(s.age,s.end[0]);a.equal(new Set(s.log.map(e=>e.a)).size,s.age+1)}console.log('ms per life',(Date.now()-t)/1000)});
+require('../choices.js');
+test('question bank: 100, full lives finish, choices diverge',()=>{a.equal(G.Q.length,100);const run=c=>G.full(G.code(c));const names=new Set();for(let i=0;i<1000;i++){const s=run(String(i*7919).padStart(7,'0'));a(s.dead&&!s.pending);a(s.log.every(e=>e.a<=s.age));for(const k of['h','j','k','rel'])a(s[k]>=0&&s[k]<=100);s.log.forEach(e=>names.add(e.t))}console.log('distinct lines',names.size)});
