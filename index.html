@@ -1,7 +1,7 @@
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>روایت زندگی</title>
 <link rel="stylesheet" href="style.css">
 <div id="app"><div class="loader" role="status" aria-label="در حال بارگذاری"></div></div>
-<script src="game.js"></script><script src="story.js"></script><script src="choices.js"></script><script src="narrative.js"></script><script>
+<script src="game.js"></script><script src="story.js"></script><script src="choices.js"></script><script src="templates2.js"></script><script src="narrative.js"></script><script>
 const $=q=>document.querySelector(q),n=x=>Math.round(x).toLocaleString('fa-IR'),y=x=>x.toLocaleString('fa-IR',{useGrouping:false}),esc=x=>String(x).replace(/[<>&"]/g,c=>`&#${c.charCodeAt()};`);
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{alert('ذخیره ممکن نشد')}};
 let lives=get('rv-lives')||[],s=null,timer,speed=.5,auto=false,mild=get('rv-mild'),old=false;
@@ -80,7 +80,7 @@ if(a==='theme'){const t=document.documentElement.dataset.theme==='dark'?'light':
 
 if(a==='go'){stop();page=v;s=null}
 if(a==='new'||a==='roll'){stop();s=null;page='new';draft=G.random(lives)}
-if(a==='code'){const c=G.code($('#code').value);if(c)draft=c;else alert('کد باید دقیقاً هفت رقم باشد')}
+if(a==='code'){const c=G.code($('#code').value);if(c){c.mode='requested';draft=c}else alert('کد باید دقیقاً هفت رقم باشد')}
 if(a==='full'){s=G.full(draft);s.id=Date.now()+'';old=true;page='home';save()}
 if(a==='start'){s=draft;s.id=Date.now()+'';speed=.5;page='home';save()}
 if(a==='cont')s=lives.find(l=>!l.dead);if(a==='open')s=lives.find(l=>l.id===v);

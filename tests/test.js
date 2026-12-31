@@ -12,3 +12,6 @@ require('../narrative.js');
 test('templates, intros, relationships, old saves',()=>{a.equal(new Set(G.LIB.map(e=>e.id)).size,G.LIB.length);a(G.LIB.length>=163);a.equal(new Set(G.INTROS).size,40);
 for(let i=0;i<500;i++){const s=G.full(G.code(String(i*7321).padStart(7,'0')));for(const e of s.log){a(!/[{}]|undefined/.test(e.t),e.t);for(const k of e.who||[])a(s.people[k].met<=e.a)}a.deepEqual(JSON.parse(JSON.stringify(s)).people,s.people)}
 const old=G.birth(5);G.full(old);a(old.dead)});
+test('300 templates, reachable; sim deaths reproducible; regional names',()=>{a(G.LIB.length>=300,G.LIB.length);a(G.LIB.every(e=>e.text.length>8));a.equal(new Set(G.LIB.map(e=>e.text)).size,G.LIB.length);const used=new Set(),run=i=>{const s=G.code(String(i*4801).padStart(7,'0'));s.mode='sim';s.end=null;return G.full(s)};let reg=0;
+for(let i=0;i<2000;i++){const s=run(i);reg+=s.regional;a(s.ending&&s.log.every(e=>e.a<=s.age&&!/[{}]|undefined/.test(e.t)));s.log.forEach(e=>used.add(e.tpl))}
+a(G.LIB.every(e=>used.has(e.id)),G.LIB.filter(e=>!used.has(e.id)).map(e=>e.id).join());a(reg>300&&reg<1100);a.deepEqual(run(3).log,run(3).log);a.equal(G.full(G.code('1234567')).ending.endingMode,'legacy')});
