@@ -50,3 +50,4 @@ li.major,li.decision,li.end{border-inline-start:4px solid var(--p);padding-inlin
 .who{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 16px;margin-bottom:10px}.who b{font-size:1.1rem}
 .story{max-height:min(55dvh,540px);min-height:220px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--p) transparent;font-size:1.05rem;line-height:2.2;padding-inline-end:8px}
 .story summary{position:sticky;top:0;background:var(--card);padding:4px 0;z-index:1}details.anim ul{animation:in .25s var(--ease)}li.new{background:var(--soft);border-radius:8px;padding-inline:10px}
+@font-face{font-family:AL;src:url(assets/ario-latin.woff2);font-weight:100 900}a[href="https://github.com/is4leh"]{font-family:AL,Tahoma,sans-serif}

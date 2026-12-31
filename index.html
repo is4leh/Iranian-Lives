@@ -1,7 +1,7 @@
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>روایت زندگی</title>
 <link rel="stylesheet" href="style.css">
 <div id="app"><div class="loader" role="status" aria-label="در حال بارگذاری"></div></div>
-<script src="game.js"></script><script src="story.js"></script><script src="choices.js"></script><script src="templates2.js"></script><script src="narrative.js"></script><script>
+<script src="game.js"></script><script src="story.js"></script><script src="choices.js"></script><script src="templates2.js"></script><script src="narrative.js"></script><script src="card.js"></script><script>
 const $=q=>document.querySelector(q),n=x=>Math.round(x).toLocaleString('fa-IR'),y=x=>x.toLocaleString('fa-IR',{useGrouping:false}),esc=x=>String(x).replace(/[<>&"]/g,c=>`&#${c.charCodeAt()};`);
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{alert('ذخیره ممکن نشد')}};
 let lives=get('rv-lives')||[],s=null,timer,speed=.5,auto=false,mild=get('rv-mild'),old=false;
@@ -69,9 +69,6 @@ const nav=a=>a.map(([k,t])=>b('go:'+k,t,'',!s&&page===k?'aria-current="page"':''
 function draw(){const view=s?'life':page,f=document.activeElement,key=f?.id?'#'+f.id:f?.dataset?.a&&`[data-a="${f.dataset.a}"]`;
 const kept=grab();$('#app').innerHTML=`<header><div class="side ${menu?'open':''}">${nav([['home','خانه'],['stats','آمار و ارقام'],['guide','راهنما']])}</div>${b('go:home','روایت زندگی','brand')}<div class="side end"><span class="${menu?'open':''}">${nav([['about','درباره'],['themes','پوسته']])}</span>${b('theme','<i></i>','tg',`role="switch" aria-label="تم تیره" aria-checked="${document.documentElement.dataset.theme==='dark'}"`)}${b('menu','☰','burger',`aria-label="فهرست" aria-expanded="${!!menu}"`)}</div></header><main data-new="${view!==last}">${s?life():VIEW[page]()}</main><footer>ساخته‌شده توسط <a href="https://github.com/is4leh" target="_blank" rel="noopener">Is4leh ↗</a></footer>`;
 place(kept);modal();last=view;if(key)$(key)?.focus({preventScroll:true})}
-function card(){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;x.fillStyle='#0d1423';x.fillRect(0,0,1080,1350);x.strokeStyle='#cfae6a';x.strokeRect(40,40,1000,1270);x.fillStyle='#ede6d3';x.textAlign='center';x.direction='rtl';
-[['روایت زندگی'],[s.name],[`${s.city}، ${s.prov}`],[`${y(s.born)} تا ${y(s.born+s.age)}`],[`${n(s.age)} سال`],...s.log.filter(e=>e.m).slice(-6,-1).map(e=>[e.t,30]),['Is4leh',28]].forEach(([t,z=52],i)=>{x.font=z+'px V';x.fillText(t,540,160+i*105,960)});
-const a=document.createElement('a');a.href=c.toDataURL();a.download='ravayat.png';a.click()}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-a]')?.dataset.a;if(!d)return;const[a,v]=d.split(':');
 if(['go','new','open','cont'].includes(a)){sel=null;menu=0}
 if(a==='menu')menu=!menu;if(a==='pick')sel=+v;
